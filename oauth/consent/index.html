@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ShweU · Claude ချိတ်ဆက်ခွင့်</title>
+<style>
+  :root { --cream: #FFF8E0; --gold: #D4A33B; --maroon: #340B0A; --danger: #6B0F1A; }
+  body { font-family: system-ui, -apple-system, "Noto Sans Myanmar", "Myanmar Text", sans-serif; background: var(--cream); color: var(--maroon); margin: 0; }
+  main { max-width: 420px; margin: 48px auto; padding: 28px; background: #fff; border-radius: 16px; border: 1px solid rgba(212,163,59,.45); }
+  .brand { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; font-weight: 700; }
+  .brand img { width: 32px; height: 32px; border-radius: 8px; }
+  h1 { font-size: 20px; margin: 0 0 12px; line-height: 1.6; }
+  p, li { line-height: 1.8; font-size: 15px; }
+  label { display: block; font-size: 14px; margin-top: 6px; }
+  input { width: 100%; box-sizing: border-box; padding: 12px; font-size: 16px; color: var(--maroon); border: 1px solid rgba(52,11,10,.3); border-radius: 10px; margin: 6px 0 12px; background: #fff; }
+  input:focus { outline: 2px solid var(--gold); border-color: var(--gold); }
+  button { width: 100%; padding: 12px; font-size: 16px; font-weight: 700; border-radius: 10px; cursor: pointer; margin-top: 8px; }
+  button:disabled { opacity: .6; cursor: default; }
+  .primary { background: var(--gold); color: var(--maroon); border: 0; }
+  .secondary { background: transparent; color: var(--maroon); border: 1px solid rgba(52,11,10,.35); }
+  .muted { font-size: 13px; opacity: .75; }
+  .error { color: var(--danger); font-weight: 600; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <div class="brand"><img src="/logo.png" alt="">ShweU</div>
+  <h1>ShweU ကို Claude နဲ့ ချိတ်မလား</h1>
+  <p id="status">ခဏစောင့်ပါ…</p>
+
+  <!-- Step 1: sign in with the ShweU account's email and password -->
+  <form id="login" hidden>
+    <p>ShweU app မှာ သုံးတဲ့ email နဲ့ စကားဝှက်နဲ့ ဝင်ပါ။</p>
+    <label for="email">Email</label>
+    <input id="email" type="email" autocomplete="email" required placeholder="you@example.com">
+    <label for="password">စကားဝှက်</label>
+    <input id="password" type="password" autocomplete="current-password" required>
+    <button class="primary" id="signin" type="submit">ဝင်ရန်</button>
+  </form>
+
+  <!-- Step 2: consent -->
+  <section id="consent" hidden>
+    <p><b id="client"></b> က ShweU account ကို <b>ဖတ်ခွင့်သာ</b> တောင်းနေပါတယ်။</p>
+    <ul>
+      <li>ရွှေဈေး၊ follow ထားသူတွေရဲ့ post၊ post နဲ့ comment</li>
+      <li>ကိုယ့် profile၊ save ထားတဲ့ post နဲ့ notification</li>
+    </ul>
+    <p class="muted">Claude က post တင်တာ၊ Useful/save/comment လုပ်တာ မလုပ်နိုင်ပါ။ ShweU app ထဲမှာ ကိုယ်မြင်ရတာထက် ပိုမမြင်ရပါ။ ဝင်ထားတဲ့ account: <span id="who"></span></p>
+    <button class="primary" id="approve" type="button">ခွင့်ပြုမယ်</button>
+    <button class="secondary" id="deny" type="button">မပြုပါ</button>
+  </section>
+  <p id="err" class="error" role="alert"></p>
+</main>
+
+<script type="module">
+  import { createClient } from "https://esm.sh/@supabase/supabase-js@2.120.0";
+
+  // Staging project (both are public values, the same ones the app ships).
+  const SUPABASE_URL = "https://fdqigdydgvjjuuylyqfb.supabase.co";
+  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_cixFKdVs1b-ESTVr5ySHIg_UKqWvlcd";
+
+  const sb = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+  const $ = (id) => document.getElementById(id);
+  const show = (id, on = true) => { $(id).hidden = !on; };
+  const say = (text) => { $("err").textContent = text || ""; };
+  const fail = (e) => {
+    const code = e && (e.code || e.error_code);
+    if (code === "invalid_credentials") return say("Email ဒါမှမဟုတ် စကားဝှက် မမှန်ပါ။");
+    if (code === "email_not_confirmed") return say("Email ကို အရင် အတည်ပြုပါ။ ShweU က ပို့ထားတဲ့ email ကို ကြည့်ပါ။");
+    say("မအောင်မြင်ပါ။ ခဏနေ ပြန်ကြိုးစားပါ။" + (e && e.message ? " (" + e.message + ")" : ""));
+  };
+  const busy = (ids, on) => ids.forEach((id) => { $(id).disabled = on; });
+  const authorizationId = new URLSearchParams(location.search).get("authorization_id");
+
+  async function start() {
+    say("");
+    if (!authorizationId) { $("status").textContent = "Link မမှန်ပါ။ Claude ထဲကနေ ပြန်ချိတ်ကြည့်ပါ။"; return; }
+    const { data: { session } } = await sb.auth.getSession();
+    if (!session) { $("status").textContent = ""; show("login"); return; }
+    show("login", false);
+    const { data, error } = await sb.auth.oauth.getAuthorizationDetails(authorizationId);
+    if (error) return fail(error);
+    if (!("authorization_id" in data)) { location.href = data.redirect_url; return; } // approved before
+    $("status").textContent = "";
+    $("client").textContent = data.client?.name || "Claude";
+    $("who").textContent = data.user?.email || "";
+    show("consent");
+  }
+
+  $("login").onsubmit = async (event) => {
+    event.preventDefault();
+    say("");
+    busy(["signin"], true);
+    const { error } = await sb.auth.signInWithPassword({
+      email: $("email").value.trim(),
+      password: $("password").value,
+    });
+    busy(["signin"], false);
+    if (error) return fail(error);
+    $("password").value = "";
+    start().catch(fail);
+  };
+  // approve / deny send the browser back to Claude by themselves (supabase-js redirects on success).
+  $("approve").onclick = async () => {
+    busy(["approve", "deny"], true);
+    const { error } = await sb.auth.oauth.approveAuthorization(authorizationId);
+    if (error) { busy(["approve", "deny"], false); fail(error); }
+  };
+  $("deny").onclick = async () => {
+    busy(["approve", "deny"], true);
+    const { error } = await sb.auth.oauth.denyAuthorization(authorizationId);
+    if (error) { busy(["approve", "deny"], false); fail(error); }
+  };
+  start().catch(fail);
+</script>
+</body>
+</html>
