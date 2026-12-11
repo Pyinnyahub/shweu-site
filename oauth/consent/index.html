@@ -2,58 +2,107 @@
 <html lang="my">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#340B0A">
 <title>ShweU · Claude ချိတ်ဆက်ခွင့်</title>
 <style>
-  :root { --cream: #FFF8E0; --gold: #D4A33B; --maroon: #340B0A; --danger: #6B0F1A; }
-  body { font-family: system-ui, -apple-system, "Noto Sans Myanmar", "Myanmar Text", sans-serif; background: var(--cream); color: var(--maroon); margin: 0; }
-  main { max-width: 420px; margin: 48px auto; padding: 28px; background: #fff; border-radius: 16px; border: 1px solid rgba(212,163,59,.45); }
-  .brand { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; font-weight: 700; }
-  .brand img { width: 32px; height: 32px; border-radius: 8px; }
-  h1 { font-size: 20px; margin: 0 0 12px; line-height: 1.6; }
-  p, li { line-height: 1.8; font-size: 15px; }
-  label { display: block; font-size: 14px; margin-top: 6px; }
-  input { width: 100%; box-sizing: border-box; padding: 12px; font-size: 16px; color: var(--maroon); border: 1px solid rgba(52,11,10,.3); border-radius: 10px; margin: 6px 0 12px; background: #fff; }
-  input:focus { outline: 2px solid var(--gold); border-color: var(--gold); }
-  button { width: 100%; padding: 12px; font-size: 16px; font-weight: 700; border-radius: 10px; cursor: pointer; margin-top: 8px; }
-  button:disabled { opacity: .6; cursor: default; }
-  .primary { background: var(--gold); color: var(--maroon); border: 0; }
-  .secondary { background: transparent; color: var(--maroon); border: 1px solid rgba(52,11,10,.35); }
-  .muted { font-size: 13px; opacity: .75; }
-  .error { color: var(--danger); font-weight: 600; }
+  :root { --cream: #FFF8E0; --gold: #D4A33B; --maroon: #340B0A; --wine: #6B0F1A; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    font-family: -apple-system, system-ui, "Noto Sans Myanmar", "Myanmar Text", sans-serif;
+    color: var(--cream);
+    background: radial-gradient(120% 70% at 50% 0%, #5a1712 0%, var(--maroon) 55%, #230706 100%) fixed;
+    min-height: 100vh; display: flex; flex-direction: column; align-items: center;
+  }
+  main { width: 100%; max-width: 420px; padding: 44px 18px 0; flex: 1; display: flex; flex-direction: column; }
+  .top { text-align: center; padding: 0 8px 18px; }
+  .pair { display: flex; align-items: center; justify-content: center; gap: 14px; }
+  .tile { width: 64px; height: 64px; border-radius: 18px; overflow: hidden; flex: none; box-shadow: 0 8px 22px rgba(0,0,0,.35); }
+  .tile img { width: 100%; height: 100%; display: block; object-fit: cover; }
+  .tile.shweu { border: 1px solid rgba(212,163,59,.7); }
+  .tile.claude { background: #fff; display: flex; align-items: center; justify-content: center; color: var(--maroon); font-weight: 700; font-size: 14px; }
+  .dots { display: flex; gap: 5px; } .dots i { width: 5px; height: 5px; border-radius: 50%; background: var(--gold); opacity: .85; }
+  h1 { font-size: 21px; line-height: 1.65; margin: 18px 0 4px; font-weight: 700; }
+  .sub { font-size: 14px; line-height: 1.75; opacity: .78; margin: 0; }
+  .sub button { background: none; border: 0; padding: 0; color: var(--gold); font: inherit; text-decoration: underline; cursor: pointer; }
+  .card { background: var(--cream); color: var(--maroon); border-radius: 22px; padding: 18px 20px; border: 1px solid rgba(212,163,59,.7); box-shadow: 0 18px 40px rgba(0,0,0,.35); }
+  label { display: block; font-size: 13px; font-weight: 600; opacity: .8; }
+  input { width: 100%; padding: 12px 14px; font-size: 16px; color: var(--maroon); background: #fff; border: 1px solid rgba(212,163,59,.55); border-radius: 12px; margin: 6px 0 12px; }
+  input:focus { outline: 2px solid var(--gold); outline-offset: 0; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; border-radius: 20px; padding: 2px 11px; color: #8a6418; background: rgba(212,163,59,.18); border: 1px solid rgba(212,163,59,.55); }
+  .perm { display: flex; gap: 12px; align-items: flex-start; padding: 12px 0; }
+  .perm + .perm { border-top: 1px solid rgba(212,163,59,.3); }
+  .ic { width: 32px; height: 32px; border-radius: 10px; flex: none; display: flex; align-items: center; justify-content: center; background: #fff; border: 1px solid rgba(212,163,59,.6); color: var(--gold); }
+  .ic.no { color: var(--wine); }
+  .perm b { display: block; font-size: 15px; line-height: 1.6; }
+  .perm span { display: block; font-size: 13.5px; line-height: 1.75; opacity: .78; }
+  .btn { width: 100%; height: 52px; border-radius: 14px; font-size: 16px; font-weight: 700; cursor: pointer; font-family: inherit; }
+  .btn:disabled { opacity: .6; cursor: default; }
+  .primary { margin-top: 16px; border: 0; color: var(--maroon); background: linear-gradient(180deg, #e2b64f, var(--gold)); box-shadow: 0 6px 16px rgba(212,163,59,.25); }
+  .ghost { margin-top: 4px; border: 0; background: none; color: var(--cream); opacity: .82; font-weight: 600; font-size: 15px; }
+  .error { min-height: 1.5em; margin: 12px 4px 0; font-size: 14px; line-height: 1.7; color: #F2C9A0; text-align: center; }
+  .wait { text-align: center; opacity: .78; font-size: 15px; }
+  footer { font-size: 12px; opacity: .6; padding: 22px 16px calc(18px + env(safe-area-inset-bottom)); display: flex; gap: 6px; align-items: center; justify-content: center; text-align: center; }
   [hidden] { display: none !important; }
 </style>
 </head>
 <body>
 <main>
-  <div class="brand"><img src="/logo.png" alt="">ShweU</div>
-  <h1>ShweU ကို Claude နဲ့ ချိတ်မလား</h1>
-  <p id="status">ခဏစောင့်ပါ…</p>
+  <div class="top">
+    <div class="pair">
+      <div class="tile shweu"><img src="/logo.png" alt="ShweU"></div>
+      <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="tile claude" id="clientTile">Claude</div>
+    </div>
+    <h1 id="title">ShweU ကို Claude နဲ့ ချိတ်မလား</h1>
+    <p class="sub" id="sub"></p>
+  </div>
+
+  <p class="wait" id="status">ခဏစောင့်ပါ…</p>
 
   <!-- Step 1: sign in with the ShweU account's email and password -->
   <form id="login" hidden>
-    <p>ShweU app မှာ သုံးတဲ့ email နဲ့ စကားဝှက်နဲ့ ဝင်ပါ။</p>
-    <label for="email">Email</label>
-    <input id="email" type="email" autocomplete="email" required placeholder="you@example.com">
-    <label for="password">စကားဝှက်</label>
-    <input id="password" type="password" autocomplete="current-password" required>
-    <button class="primary" id="signin" type="submit">ဝင်ရန်</button>
+    <div class="card">
+      <label for="email">Email</label>
+      <input id="email" type="email" autocomplete="email" required placeholder="you@example.com">
+      <label for="password">စကားဝှက်</label>
+      <input id="password" type="password" autocomplete="current-password" required>
+    </div>
+    <button class="btn primary" id="signin" type="submit">ဝင်ရန်</button>
   </form>
 
   <!-- Step 2: consent -->
   <section id="consent" hidden>
-    <p><b id="client"></b> က ShweU account ကို <b>ဖတ်ခွင့်သာ</b> တောင်းနေပါတယ်။</p>
-    <ul>
-      <li>ရွှေဈေး၊ follow ထားသူတွေရဲ့ post၊ post နဲ့ comment</li>
-      <li>ကိုယ့် profile၊ save ထားတဲ့ post နဲ့ notification</li>
-    </ul>
-    <p class="muted">Claude က post တင်တာ၊ Useful/save/comment လုပ်တာ မလုပ်နိုင်ပါ။ ShweU app ထဲမှာ ကိုယ်မြင်ရတာထက် ပိုမမြင်ရပါ။ ဝင်ထားတဲ့ account: <span id="who"></span></p>
-    <button class="primary" id="approve" type="button">ခွင့်ပြုမယ်</button>
-    <button class="secondary" id="deny" type="button">မပြုပါ</button>
+    <div class="card">
+      <span class="chip">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+        ဖတ်ခွင့်သာ
+      </span>
+      <div class="perm">
+        <div class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></div>
+        <div><b>ရွှေဈေးနဲ့ post တွေ</b><span>ရွှေဈေး၊ follow ထားသူတွေရဲ့ post နဲ့ comment</span></div>
+      </div>
+      <div class="perm">
+        <div class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></div>
+        <div><b>ကိုယ့်အကြောင်း</b><span>Profile၊ save ထားတဲ့ post၊ notification</span></div>
+      </div>
+      <div class="perm">
+        <div class="ic no"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg></div>
+        <div><b>မလုပ်နိုင်တာ</b><span>Post တင်တာ၊ Useful / save / comment လုပ်တာ မလုပ်နိုင်ပါ။ App မှာ ကိုယ်မြင်ရတာထက် ပိုမမြင်ရပါ။</span></div>
+      </div>
+    </div>
+    <button class="btn primary" id="approve" type="button">ခွင့်ပြုမယ်</button>
+    <button class="btn ghost" id="deny" type="button">မပြုပါ</button>
   </section>
+
   <p id="err" class="error" role="alert"></p>
 </main>
+<footer>
+  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+  <span>စကားဝှက်ကို Claude မမြင်ရပါ · shweu.app</span>
+</footer>
 
 <script type="module">
   import { createClient } from "https://esm.sh/@supabase/supabase-js@2.120.0";
@@ -66,27 +115,65 @@
   const $ = (id) => document.getElementById(id);
   const show = (id, on = true) => { $(id).hidden = !on; };
   const say = (text) => { $("err").textContent = text || ""; };
+  const busy = (ids, on) => ids.forEach((id) => { $(id).disabled = on; });
   const fail = (e) => {
     const code = e && (e.code || e.error_code);
     if (code === "invalid_credentials") return say("Email ဒါမှမဟုတ် စကားဝှက် မမှန်ပါ။");
     if (code === "email_not_confirmed") return say("Email ကို အရင် အတည်ပြုပါ။ ShweU က ပို့ထားတဲ့ email ကို ကြည့်ပါ။");
     say("မအောင်မြင်ပါ။ ခဏနေ ပြန်ကြိုးစားပါ။" + (e && e.message ? " (" + e.message + ")" : ""));
   };
-  const busy = (ids, on) => ids.forEach((id) => { $(id).disabled = on; });
   const authorizationId = new URLSearchParams(location.search).get("authorization_id");
+
+  // The client's own logo (sent by the client when it registered); a text tile when there is none.
+  function showClient(client) {
+    const name = (client && client.name) || "Claude";
+    const tile = $("clientTile");
+    tile.textContent = name;
+    let logo;
+    try { logo = client && client.logo_uri ? new URL(client.logo_uri) : null; } catch { logo = null; }
+    if (logo && logo.protocol === "https:") {
+      const img = new Image();
+      img.alt = name;
+      img.referrerPolicy = "no-referrer";
+      img.onload = () => { tile.textContent = ""; tile.appendChild(img); };
+      img.src = logo.href;
+    }
+    return name;
+  }
 
   async function start() {
     say("");
-    if (!authorizationId) { $("status").textContent = "Link မမှန်ပါ။ Claude ထဲကနေ ပြန်ချိတ်ကြည့်ပါ။"; return; }
+    if (!authorizationId) {
+      show("status", false);
+      $("sub").textContent = "Link မမှန်ပါ။ Claude ထဲကနေ ပြန်ချိတ်ကြည့်ပါ။";
+      return;
+    }
     const { data: { session } } = await sb.auth.getSession();
-    if (!session) { $("status").textContent = ""; show("login"); return; }
+    if (!session) {
+      show("status", false);
+      $("title").textContent = "ShweU account နဲ့ ဝင်ပါ";
+      $("sub").textContent = "Claude ကို ချိတ်ဖို့ ShweU app မှာ သုံးတဲ့ account ပါ";
+      show("login");
+      return;
+    }
     show("login", false);
     const { data, error } = await sb.auth.oauth.getAuthorizationDetails(authorizationId);
-    if (error) return fail(error);
+    if (error) { show("status", false); return fail(error); }
     if (!("authorization_id" in data)) { location.href = data.redirect_url; return; } // approved before
-    $("status").textContent = "";
-    $("client").textContent = data.client?.name || "Claude";
-    $("who").textContent = data.user?.email || "";
+    const name = showClient(data.client);
+    show("status", false);
+    $("title").textContent = name + " က ShweU ကို ဖတ်ခွင့် တောင်းနေပါတယ်";
+    const sub = $("sub");
+    sub.textContent = (data.user?.email || "") + " အဖြစ် ဝင်ထားပါတယ် · ";
+    const other = document.createElement("button");
+    other.type = "button";
+    other.textContent = "တခြား account";
+    other.onclick = async () => {
+      await sb.auth.signOut({ scope: "local" });
+      show("consent", false);
+      start().catch(fail);
+    };
+    sub.appendChild(other);
     show("consent");
   }
 
@@ -103,7 +190,7 @@
     $("password").value = "";
     start().catch(fail);
   };
-  // approve / deny send the browser back to Claude by themselves (supabase-js redirects on success).
+  // approve / deny send the browser back to the client by themselves (supabase-js redirects on success).
   $("approve").onclick = async () => {
     busy(["approve", "deny"], true);
     const { error } = await sb.auth.oauth.approveAuthorization(authorizationId);
